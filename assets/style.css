@@ -402,6 +402,7 @@ main { position: relative; z-index: 2; }
 .lock-btn:hover { background: rgba(212, 175, 55, 0.18); transform: translateY(-2px); }
 
 .hero-cta-wrap { margin-top: 28px; }
+.gallery-cta { text-align: center; margin: 0 0 26px; }
 
 .booking {
   margin: 10px 0 60px;
