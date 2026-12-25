@@ -17,9 +17,8 @@ der Inhalt liegt verschlüsselt vor, die Klartext-Quelle wird lokal gehalten und
   (`mailto:` im E-Mail-Programm des Kunden – keine Dritt-Server, Daten bleiben in der Firma; DSGVO-Hinweis mit Pflicht-Checkbox im Formular).
 - Fotogalerie („Einblicke in unsere Feiern") mit Lightbox: Fotos werden als Base64 **im verschlüsselten Inhalt** eingebettet
   (nie als öffentliche Dateien im Repo – relevant bei Fotos von Gästen, da das Repo public ist).
-- Messe-Modus (z. B. Achalm.Hotel Hochzeitsmesse): eigene Überschrift, Messe-Sonderpreis als Badge, einfaches Passwort;
-  QR-Code zum Drucken liegt unter `assets/qr-messe.png` (Raw-URL: `https://raw.githubusercontent.com/<owner>/<repo>/main/assets/qr-messe.png`).
-  Das jeweils aktuelle Passwort wird nicht im Repo veröffentlicht.
+- Angebots-Version 2027 (live unter `https://messe.suite219.de`, Passwort wird nur per E-Mail an anfragende Paare verschickt und steht nicht im Repo).
+  Druckfähiges DIN-A4-PDF mit Logo, QR-Code und Passwort: `print/suite219-angebot-2027-a4.pdf`; QR-PNG: `assets/qr-angebot.png`.
 - Design: festlich-glanzvoll (dunkler Hintergrund, Gold-Akzente, animierte Lichtpunkte/Bokeh,
   Konfetti-Effekt beim Entsperren) mit dem Suite-219-Logo.
 
@@ -61,7 +60,7 @@ Das Passwort wird nirgends im Klartext gespeichert; zum Ändern einfach neu vers
 3. Custom Domain (aktuell **messe.suite219.de**): Pages → *Custom domain* → `messe.suite219.de` eintragen, *Enforce HTTPS* aktivieren.
    Beim Domain-Anbieter (Strato) CNAME `messe` → `<owner>.github.io.` (klein, mit Punkt am Ende) setzen.
    Die bestehende Hauptseite `www.suite219.de` bleibt dabei unberührt.
-4. Druck-PDF mit QR-Code (zeigt auf die Custom Domain): `print/suite219-messe-a4.pdf`.
+4. Druck-PDF mit QR-Code: `print/suite219-angebot-2027-a4.pdf`.
 
 ## Sicherheitshinweis
 
