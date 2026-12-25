@@ -321,7 +321,17 @@ main { position: relative; z-index: 2; }
 .card h4 { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: var(--champagne); }
 .card-desc { color: var(--ink-dim); line-height: 1.6; font-size: 0.95rem; flex: 1; }
 .card .price { font-size: 1.7rem; margin-top: 6px; }
-.card-plain { background: rgba(255, 255, 255, 0.035); }
+.card-plain { background: var(--card); }
+
+.package,
+.notes,
+.booking,
+.cta-inner,
+.card-plain {
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
 
 .notes {
   margin-bottom: 52px;
