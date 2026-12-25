@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suite 219 – Angebots-Link-Generator</title>
+<style>
+  :root { --bg:#0b0e1a; --card:#151a2e; --gold:#d4af37; --gold-light:#f6e27a; --ink:#ece8df; --dim:#b9b4a5; --line:rgba(212,175,55,.35); }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px 16px; background:radial-gradient(1200px 600px at 50% -10%, #1c2340, var(--bg)); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { font-size:1.4rem; color:var(--gold-light); margin:0 0 4px; }
+  .sub { color:var(--dim); margin:0 0 24px; font-size:.92rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .field { display:flex; flex-direction:column; gap:6px; }
+  .field.full { grid-column:1 / -1; }
+  label { font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  input { padding:11px 13px; border-radius:10px; border:1px solid var(--line); background:rgba(0,0,0,.35); color:var(--ink); font-size:1rem; width:100%; }
+  input:focus { outline:none; border-color:var(--gold-light); box-shadow:0 0 0 3px rgba(212,175,55,.2); }
+  .btns { display:flex; gap:12px; margin-top:18px; flex-wrap:wrap; }
+  button { cursor:pointer; border:none; border-radius:999px; padding:12px 22px; font-size:1rem; font-weight:600; background:linear-gradient(135deg,var(--gold-light),var(--gold)); color:#1a1405; }
+  button.ghost { background:transparent; border:1px solid var(--line); color:var(--gold-light); }
+  .out { margin-top:20px; display:none; }
+  .out.show { display:block; }
+  .out label { display:block; margin-bottom:6px; }
+  #url { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.82rem; word-break:break-all; }
+  .note { margin-top:16px; font-size:.82rem; color:var(--dim); line-height:1.5; }
+  a.preview { color:var(--gold-light); }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Angebots-Link-Generator</h1>
+  <p class="sub">Daten aus der Anfrage eintragen – fertige URL mit vorausgefülltem Buchungsformular erzeugen. Alles läuft lokal in diesem Browser, es werden <strong>keine Daten übertragen</strong>.</p>
+  <div class="card">
+    <div class="grid">
+      <div class="field"><label for="f-name1">Name 1 *</label><input id="f-name1" placeholder="z. B. Benjamin Bronner"></div>
+      <div class="field"><label for="f-name2">Name 2</label><input id="f-name2" placeholder="z. B. Lisa Muster"></div>
+      <div class="field"><label for="f-email">E-Mail *</label><input id="f-email" type="email" placeholder="ben.bronner@posteo.de"></div>
+      <div class="field"><label for="f-phone">Telefon *</label><input id="f-phone" type="tel" placeholder="0163 1234567"></div>
+      <div class="field full"><label for="f-street">Straße & Hausnummer *</label><input id="f-street" placeholder="Vogelbeerenweg 31"></div>
+      <div class="field"><label for="f-plz">PLZ *</label><input id="f-plz" placeholder="72525"></div>
+      <div class="field"><label for="f-ort">Ort *</label><input id="f-ort" placeholder="Münsingen"></div>
+      <div class="field full"><label for="f-date">Hochzeitsdatum (optional)</label><input id="f-date" type="date"></div>
+      <div class="field full"><label for="f-base">Basis-URL der Angebotsseite</label><input id="f-base" value="https://messe.suite219.de/"></div>
+    </div>
+    <div class="btns">
+      <button id="b-gen" type="button">URL erzeugen</button>
+      <button id="b-copy" type="button" class="ghost">In Zwischenablage kopieren</button>
+      <button id="b-reset" type="button" class="ghost">Zurücksetzen</button>
+    </div>
+    <div class="out" id="out">
+      <label for="url">Fertige URL (in die Antwort-Mail einsetzen):</label>
+      <input id="url" readonly>
+      <p class="note">Vorschau: <a class="preview" id="preview" href="#" target="_blank">Link öffnen (öffnet die Angebotsseite)</a><br>
+      Hinweis: Werte werden automatisch kodiert (Leerzeichen, @, Umlaute). Das Passwort gehört <strong>nicht</strong> in die URL, sondern separat in die Mail ([PASSWORT]).</p>
+    </div>
+  </div>
+  <p class="note">Suite 219 DJ Agentur · Backoffice-Tool · lokal/offline nutzbar (einfach diese Datei doppelklicken).</p>
+</div>
+<script>
+function buildUrl(base, d) {
+  var b = base.trim();
+  if (b.slice(-1) !== "/") b += "/";
+  var p = new URLSearchParams();
+  ["name1", "name2", "email", "phone", "street", "plz", "ort", "date"].forEach(function (k) {
+    if (d[k] && d[k].trim()) p.set(k, d[k].trim());
+  });
+  return b + "#" + p.toString();
+}
+
+function readForm() {
+  var g = function (id) { return document.getElementById(id).value; };
+  return {
+    name1: g("f-name1"), name2: g("f-name2"), email: g("f-email"), phone: g("f-phone"),
+    street: g("f-street"), plz: g("f-plz"), ort: g("f-ort"), date: g("f-date"),
+    base: g("f-base")
+  };
+}
+
+function requiredOk(d) {
+  return d.name1.trim() && d.email.trim() && d.phone.trim() && d.street.trim() && d.plz.trim() && d.ort.trim();
+}
+
+document.getElementById("b-gen").addEventListener("click", function () {
+  var d = readForm();
+  if (!requiredOk(d)) {
+    alert("Bitte alle Pflichtfelder ausfüllen (Name 1, E-Mail, Telefon, Straße, PLZ, Ort).");
+    return;
+  }
+  var url = buildUrl(d.base, d);
+  var out = document.getElementById("out");
+  var urlEl = document.getElementById("url");
+  urlEl.value = url;
+  document.getElementById("preview").href = url;
+  out.classList.add("show");
+});
+
+document.getElementById("b-copy").addEventListener("click", function () {
+  var urlEl = document.getElementById("url");
+  if (!urlEl.value) return;
+  function done() { alert("URL kopiert!"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(urlEl.value).then(done, function () { urlEl.select(); document.execCommand("copy"); done(); });
+  } else {
+    urlEl.select(); document.execCommand("copy"); done();
+  }
+});
+
+document.getElementById("b-reset").addEventListener("click", function () {
+  ["f-name1","f-name2","f-email","f-phone","f-street","f-plz","f-ort","f-date"].forEach(function (id) { document.getElementById(id).value = ""; });
+  document.getElementById("url").value = "";
+  document.getElementById("out").classList.remove("show");
+});
+
+if (typeof module !== "undefined" && module.exports) { module.exports = { buildUrl: buildUrl }; }
+</script>
+</body>
+</html>

@@ -62,6 +62,7 @@ Das Passwort wird nirgends im Klartext gespeichert; zum Ändern einfach neu vers
    Die bestehende Hauptseite `www.suite219.de` bleibt dabei unberührt.
 4. Druck-PDF mit QR-Code: `print/suite219-angebot-2027-a4.pdf`.
 
+- **Link-Generator** für die Antwort-Mail: `tools/link-generator.html` – lokal per Doppelklick nutzbar (keine Datenübertragung) oder online unter `https://messe.suite219.de/tools/link-generator.html`.
 - Buchungsformular mit **Vorausfüllung per Link**: Die Antwort-Mail kann einen personalisierten Link enthalten,
   z. B. `https://messe.suite219.de/#name1=Max&name2=Lisa&email=max%40beispiel.de&phone=0163...&street=...&plz=...&ort=...&date=2027-06-12`.
   Die Parameter sitzen im URL-Hash (#…), werden nie an einen Server übertragen, füllen nach dem Entsperren das Formular aus
