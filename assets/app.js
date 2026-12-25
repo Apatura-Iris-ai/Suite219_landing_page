@@ -93,6 +93,7 @@
       ort: "bk-ort",
       phone: "bk-phone",
       email: "bk-email",
+      venue: "bk-venue",
       date: "bk-date"
     };
     var touched = false;
@@ -176,6 +177,7 @@
       "PLZ / Ort: " + val("bk-plz") + " " + val("bk-ort"),
       "Telefon: " + val("bk-phone"),
       "E-Mail: " + val("bk-email"),
+      "Hochzeitslocation: " + (val("bk-venue") || "-"),
       "Gewünschtes Datum: " + (val("bk-date") || "-"),
       "",
       "Datenschutz-Einwilligung: erteilt (siehe Formular)."

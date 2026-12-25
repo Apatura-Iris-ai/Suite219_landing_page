@@ -40,9 +40,10 @@
       <div class="field"><label for="f-name2">Name 2</label><input id="f-name2" placeholder="z. B. Lisa Muster"></div>
       <div class="field"><label for="f-email">E-Mail *</label><input id="f-email" type="email" placeholder="ben.bronner@posteo.de"></div>
       <div class="field"><label for="f-phone">Telefon *</label><input id="f-phone" type="tel" placeholder="0163 1234567"></div>
-      <div class="field full"><label for="f-street">Straße & Hausnummer *</label><input id="f-street" placeholder="Vogelbeerenweg 31"></div>
-      <div class="field"><label for="f-plz">PLZ *</label><input id="f-plz" placeholder="72525"></div>
-      <div class="field"><label for="f-ort">Ort *</label><input id="f-ort" placeholder="Münsingen"></div>
+      <div class="field full"><label for="f-street">Straße & Hausnummer *</label><input id="f-street" value="bitte nachtragen"></div>
+      <div class="field"><label for="f-plz">PLZ *</label><input id="f-plz" value="bitte nachtragen"></div>
+      <div class="field"><label for="f-ort">Ort *</label><input id="f-ort" value="bitte nachtragen"></div>
+      <div class="field full"><label for="f-venue">Hochzeitslocation / Örtlichkeit (optional)</label><input id="f-venue" placeholder="z. B. Scheune Musterhof, Festsaal Adler"></div>
       <div class="field full"><label for="f-date">Hochzeitsdatum (optional)</label><input id="f-date" type="date"></div>
       <div class="field full"><label for="f-base">Basis-URL der Angebotsseite</label><input id="f-base" value="https://messe.suite219.de/"></div>
     </div>
@@ -65,7 +66,7 @@ function buildUrl(base, d) {
   var b = base.trim();
   if (b.slice(-1) !== "/") b += "/";
   var p = new URLSearchParams();
-  ["name1", "name2", "email", "phone", "street", "plz", "ort", "date"].forEach(function (k) {
+  ["name1", "name2", "email", "phone", "street", "plz", "ort", "venue", "date"].forEach(function (k) {
     if (d[k] && d[k].trim()) p.set(k, d[k].trim());
   });
   return b + "#" + p.toString();
@@ -75,7 +76,7 @@ function readForm() {
   var g = function (id) { return document.getElementById(id).value; };
   return {
     name1: g("f-name1"), name2: g("f-name2"), email: g("f-email"), phone: g("f-phone"),
-    street: g("f-street"), plz: g("f-plz"), ort: g("f-ort"), date: g("f-date"),
+    street: g("f-street"), plz: g("f-plz"), ort: g("f-ort"), venue: g("f-venue"), date: g("f-date"),
     base: g("f-base")
   };
 }
@@ -110,7 +111,10 @@ document.getElementById("b-copy").addEventListener("click", function () {
 });
 
 document.getElementById("b-reset").addEventListener("click", function () {
-  ["f-name1","f-name2","f-email","f-phone","f-street","f-plz","f-ort","f-date"].forEach(function (id) { document.getElementById(id).value = ""; });
+  ["f-name1","f-name2","f-email","f-phone","f-date","f-venue"].forEach(function (id) { document.getElementById(id).value = ""; });
+  document.getElementById("f-street").value = "bitte nachtragen";
+  document.getElementById("f-plz").value = "bitte nachtragen";
+  document.getElementById("f-ort").value = "bitte nachtragen";
   document.getElementById("url").value = "";
   document.getElementById("out").classList.remove("show");
 });
