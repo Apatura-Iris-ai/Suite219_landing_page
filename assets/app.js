@@ -77,6 +77,41 @@
     document.body.appendChild(btn);
   }
 
+  function prefillFromHash() {
+    if (!window.location.hash || window.location.hash.length < 2) return;
+    var params;
+    try {
+      params = new URLSearchParams(window.location.hash.slice(1));
+    } catch (err) {
+      return;
+    }
+    var map = {
+      name1: "bk-name1",
+      name2: "bk-name2",
+      street: "bk-street",
+      plz: "bk-plz",
+      ort: "bk-ort",
+      phone: "bk-phone",
+      email: "bk-email",
+      date: "bk-date"
+    };
+    var touched = false;
+    Object.keys(map).forEach(function (k) {
+      var v = params.get(k);
+      var el = document.getElementById(map[k]);
+      if (v && el) {
+        el.value = v;
+        touched = true;
+      }
+    });
+    if (!touched) return;
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+    var msg = document.getElementById("booking-msg");
+    if (msg) msg.textContent = "Ihre Daten aus unserer Antwort-Mail wurden vorausgefüllt – bitte kurz prüfen, DSGVO bestätigen und senden.";
+    var b = document.getElementById("buchen");
+    if (b && b.scrollIntoView) b.scrollIntoView();
+  }
+
   function unlock(password) {
     return decrypt(password).then(function (html) {
       sessionStorage.setItem(STORAGE_KEY, password);
@@ -84,6 +119,7 @@
       protectedEl.hidden = false;
       gate.classList.add("gate--open");
       addLockButton();
+      prefillFromHash();
       burst();
       window.scrollTo(0, 0);
       return true;

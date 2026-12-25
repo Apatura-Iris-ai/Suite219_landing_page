@@ -62,6 +62,11 @@ Das Passwort wird nirgends im Klartext gespeichert; zum Ändern einfach neu vers
    Die bestehende Hauptseite `www.suite219.de` bleibt dabei unberührt.
 4. Druck-PDF mit QR-Code: `print/suite219-angebot-2027-a4.pdf`.
 
+- Buchungsformular mit **Vorausfüllung per Link**: Die Antwort-Mail kann einen personalisierten Link enthalten,
+  z. B. `https://messe.suite219.de/#name1=Max&name2=Lisa&email=max%40beispiel.de&phone=0163...&street=...&plz=...&ort=...&date=2027-06-12`.
+  Die Parameter sitzen im URL-Hash (#…), werden nie an einen Server übertragen, füllen nach dem Entsperren das Formular aus
+  und werden danach aus der Adresszeile entfernt. Das Paar prüft nur noch, bestätigt die DSGVO-Checkbox und sendet.
+
 ## Sicherheitshinweis
 
 Bei statischem Hosting (GitHub Pages) erfolgt der Schutz clientseitig: der verschlüsselte
