@@ -494,6 +494,7 @@ main { position: relative; z-index: 2; }
 .gallery-section { margin-bottom: 52px; }
 .gallery-intro { text-align: center; color: var(--ink-dim); line-height: 1.7; max-width: 640px; margin: 0 auto 26px; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.gallery--bw { margin-top: 18px; }
 .tile {
   position: relative;
   border-radius: 16px;
