@@ -44,6 +44,14 @@
       <div class="field"><label for="f-plz">PLZ *</label><input id="f-plz" value="bitte nachtragen"></div>
       <div class="field"><label for="f-ort">Ort *</label><input id="f-ort" value="bitte nachtragen"></div>
       <div class="field full"><label for="f-venue">Hochzeitslocation / Örtlichkeit (optional)</label><input id="f-venue" placeholder="z. B. Scheune Musterhof, Festsaal Adler"></div>
+      <div class="field"><label for="f-package">Gewählte Pauschale (optional)</label>
+        <select id="f-package">
+          <option value="">– keine Auswahl –</option>
+          <option value="8h">8 Stunden (z. B. 18:00–02:00) – 1.999,00 €</option>
+          <option value="6h">6 Stunden (z. B. 21:00–03:00) – 1.799,00 €</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-start">Beginn (Uhrzeit, optional)</label><input id="f-start" type="time"></div>
       <div class="field full"><label for="f-date">Hochzeitsdatum (optional)</label><input id="f-date" type="date"></div>
       <div class="field full"><label for="f-base">Basis-URL der Angebotsseite</label><input id="f-base" value="https://messe.suite219.de/"></div>
     </div>
@@ -66,7 +74,7 @@ function buildUrl(base, d) {
   var b = base.trim();
   if (b.slice(-1) !== "/") b += "/";
   var p = new URLSearchParams();
-  ["name1", "name2", "email", "phone", "street", "plz", "ort", "venue", "date"].forEach(function (k) {
+  ["name1", "name2", "email", "phone", "street", "plz", "ort", "venue", "package", "start", "date"].forEach(function (k) {
     if (d[k] && d[k].trim()) p.set(k, d[k].trim());
   });
   return b + "#" + p.toString();
@@ -76,7 +84,7 @@ function readForm() {
   var g = function (id) { return document.getElementById(id).value; };
   return {
     name1: g("f-name1"), name2: g("f-name2"), email: g("f-email"), phone: g("f-phone"),
-    street: g("f-street"), plz: g("f-plz"), ort: g("f-ort"), venue: g("f-venue"), date: g("f-date"),
+    street: g("f-street"), plz: g("f-plz"), ort: g("f-ort"), venue: g("f-venue"), package: g("f-package"), start: g("f-start"), date: g("f-date"),
     base: g("f-base")
   };
 }
@@ -111,7 +119,7 @@ document.getElementById("b-copy").addEventListener("click", function () {
 });
 
 document.getElementById("b-reset").addEventListener("click", function () {
-  ["f-name1","f-name2","f-email","f-phone","f-date","f-venue"].forEach(function (id) { document.getElementById(id).value = ""; });
+  ["f-name1","f-name2","f-email","f-phone","f-date","f-venue","f-package","f-start"].forEach(function (id) { document.getElementById(id).value = ""; });
   document.getElementById("f-street").value = "bitte nachtragen";
   document.getElementById("f-plz").value = "bitte nachtragen";
   document.getElementById("f-ort").value = "bitte nachtragen";

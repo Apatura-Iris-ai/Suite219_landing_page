@@ -94,6 +94,8 @@
       phone: "bk-phone",
       email: "bk-email",
       venue: "bk-venue",
+      package: "bk-package",
+      start: "bk-start",
       date: "bk-date"
     };
     var touched = false;
@@ -168,6 +170,8 @@
     };
     var name1 = val("bk-name1");
     var name2 = val("bk-name2");
+    var pkg = document.getElementById("bk-package");
+    var pkgText = pkg && pkg.selectedIndex > 0 ? pkg.options[pkg.selectedIndex].text : "-";
     var lines = [
       "Buchungsanfrage über www.suite219.de",
       "",
@@ -178,6 +182,8 @@
       "Telefon: " + val("bk-phone"),
       "E-Mail: " + val("bk-email"),
       "Hochzeitslocation: " + (val("bk-venue") || "-"),
+      "Gewählte Pauschale: " + pkgText,
+      "Gewünschter Beginn: " + (val("bk-start") || "-") + " Uhr",
       "Gewünschtes Datum: " + (val("bk-date") || "-"),
       "",
       "Datenschutz-Einwilligung: erteilt (siehe Formular)."

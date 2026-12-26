@@ -444,7 +444,20 @@ main { position: relative; z-index: 2; }
   transition: border-color 0.25s, box-shadow 0.25s;
   width: 100%;
 }
-.field input:focus { border-color: var(--gold-light); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22); }
+.field input:focus, .field select:focus { border-color: var(--gold-light); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22); }
+.field select {
+  padding: 13px 16px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  color: var(--ink);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 12px;
+  outline: none;
+  width: 100%;
+  cursor: pointer;
+}
+.field select:invalid { color: rgba(185, 180, 165, 0.6); }
 .field input::placeholder { color: rgba(185, 180, 165, 0.55); }
 .field input:invalid { border-color: rgba(255, 120, 120, 0.55); }
 
